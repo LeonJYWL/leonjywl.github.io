@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 680" width="620" height="680" role="img" aria-label="2026 美国 中期选举 报告封面">
+<defs><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#182f4a"/><stop offset="1" stop-color="#071b30"/></linearGradient></defs>
+<rect width="620" height="680" fill="url(#bg)"/><rect x="30" y="30" width="560" height="620" fill="none" stroke="#d6a982" stroke-width="1" opacity=".25"/>
+<g font-family="Georgia, 'Songti SC','Noto Serif CJK SC',serif" fill="#edf3f6"><text x="50" y="90" font-size="25" letter-spacing="2">政治与经济</text><text x="48" y="193" font-size="52">2026 美国</text><text x="48" y="262" font-size="60">中期选举</text><text x="50" y="633" font-size="30" fill="#d6a982">2026 · 11</text></g>
+<g fill="none" stroke="#d9b58b" stroke-width="3"><path d="M78 555H535M107 544V415H507V544M128 415V380H484V415M150 375l154-80 157 80Z"/><path d="M166 544V432h43v112M237 544V432h43v112M309 544V432h43v112M381 544V432h43v112M453 544V432h30v112"/></g><g stroke="#8eabc2" opacity=".3"><path d="M65 582H552M65 601H552"/></g>
+</svg>

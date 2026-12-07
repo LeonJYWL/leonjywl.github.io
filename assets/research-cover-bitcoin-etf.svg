@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 680" width="620" height="680" role="img" aria-label="美国现货比特币 ETF 比较 报告封面">
+<defs><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#102a48"/><stop offset="1" stop-color="#071b30"/></linearGradient></defs>
+<rect width="620" height="680" fill="url(#bg)"/><rect x="30" y="30" width="560" height="620" fill="none" stroke="#80cbe2" stroke-width="1" opacity=".25"/>
+<g font-family="Georgia, 'Songti SC','Noto Serif CJK SC',serif" fill="#edf3f6"><text x="50" y="90" font-size="25" letter-spacing="2">数字资产</text><text x="48" y="193" font-size="52">美国现货比特币</text><text x="48" y="262" font-size="60">ETF 比较</text><text x="50" y="633" font-size="30" fill="#80cbe2">2026 · 12</text></g>
+<circle cx="308" cy="475" r="127" fill="none" stroke="#81c4df" stroke-width="3" opacity=".72"/><circle cx="308" cy="475" r="97" fill="none" stroke="#81c4df" stroke-width="1.5" opacity=".5"/><circle cx="308" cy="475" r="69" fill="none" stroke="#81c4df" stroke-width="1.5" opacity=".5"/><g stroke="#b3d8e7" stroke-width="3" fill="none"><path d="M308 390v166M290 390h54q37 0 37 35t-37 35h-73 77q39 0 39 35t-39 35h-58"/><path d="M280 390v166M336 390v166"/></g><g stroke="#86afc7" opacity=".25"><path d="M53 615 258 378M90 630 293 389M510 615 368 387"/></g>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 680" width="620" height="680" role="img" aria-label="美股调整中的 两点思考 报告封面">
+<defs><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#142c43"/><stop offset="1" stop-color="#071b30"/></linearGradient></defs>
+<rect width="620" height="680" fill="url(#bg)"/><rect x="30" y="30" width="560" height="620" fill="none" stroke="#d6bd8c" stroke-width="1" opacity=".25"/>
+<g font-family="Georgia, 'Songti SC','Noto Serif CJK SC',serif" fill="#edf3f6"><text x="50" y="90" font-size="25" letter-spacing="2">市场与政策</text><text x="48" y="193" font-size="52">美股调整中的</text><text x="48" y="262" font-size="60">两点思考</text><text x="50" y="633" font-size="30" fill="#d6bd8c">2026 · 11</text></g>
+<g fill="none" stroke="#d2bc8a" stroke-width="3"><path d="M80 524 149 494 201 516 265 432 322 456 389 372 443 405 521 345" stroke-linejoin="round"/><path d="M80 568 149 530 201 542 265 487 322 500 389 469 443 479 521 442" opacity=".42"/></g><g stroke="#779ab0" opacity=".38"><path d="M83 580V338M80 580H535"/><path d="M80 410H535M80 470H535M80 530H535" stroke-dasharray="5 10"/></g><g fill="#d2bc8a"><circle cx="389" cy="372" r="8"/><circle cx="521" cy="345" r="8"/></g>
+</svg>

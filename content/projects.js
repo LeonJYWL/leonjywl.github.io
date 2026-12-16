@@ -15,5 +15,13 @@ window.leonEntries = [
     alt: "纸质邀请函与封蜡插画。",
     description: "从一封待拆的信开始，在浏览器里打开邀请、作出选择，完成一次轻巧的纸上互动。",
     links: [{ label: "打开作品", url: "/experiments/date-invite/" }]
+  },
+  {
+    title: "DreamHouse3D",
+    category: "3D 建模 · 交互空间",
+    cover: "../assets/dreamhouse3d.webp",
+    alt: "夜色中的顶层住宅鸟瞰，弧形书架、客厅和落地窗外的城市灯火。",
+    description: "Explore a 384 m² penthouse after dark. Move from the tea room to the window seat, draw the curtains, and switch on the lights.",
+    links: [{ label: "探索住宅", url: "/experiments/dreamhouse3d/" }]
   }
 ];

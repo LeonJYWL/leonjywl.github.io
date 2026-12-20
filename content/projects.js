@@ -23,5 +23,13 @@ window.leonEntries = [
     alt: "夜色中的顶层住宅鸟瞰，弧形书架、客厅和落地窗外的城市灯火。",
     description: "Explore a 384 m² penthouse after dark. Move from the tea room to the window seat, draw the curtains, and switch on the lights.",
     links: [{ label: "探索住宅", url: "/experiments/dreamhouse3d/" }]
+  },
+  {
+    title: "My First Watch.",
+    category: "3D 建模 · 机械交互",
+    cover: "../assets/blackblack3d.webp",
+    alt: "斜向展示的 OMEGA Seamaster Diver 300M Black Black，黑色陶瓷表盘与橡胶表带。",
+    description: "An interactive 3D reconstruction of my first watch, the OMEGA Seamaster Diver 300M Black Black.",
+    links: [{ label: "探索腕表", url: "/experiments/blackblack3d/" }]
   }
 ];

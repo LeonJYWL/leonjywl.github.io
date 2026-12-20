@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d10">
+<title>My First Watch. — Black Black · u16l</title>
+<meta name="description" content="A personal study of the OMEGA Seamaster Diver 300M Black Black and Calibre 8806 by u16l. 一只腕表的交互式机械展览。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23111316'/%3E%3Cpath d='M7 9L16 16L26 8' stroke='white' fill='none' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="./assets/hero.jpg">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body class="waiting" data-mode="show">
+<div id="stage"><div id="ambient"></div>
+<canvas id="watch" tabindex="0" aria-label="交互腕表。拖动旋转，滚轮缩放，双击聚焦，按问号打开帮助"></canvas></div>
+<div id="intro"><img src="./assets/hero.jpg" alt=""><section><div id="loading"><span id="status">Preparing the studio</span><span id="percent"></span></div><div id="track"><div id="bar"></div></div><button hidden id="retry" onclick="location.reload()">重新加载 · Retry</button></section></div>
+<header class="ui">
+ <div class="brand"><h1>My First <i>Watch.</i></h1><div>OMEGA Seamaster Diver 300M <span>—</span> Black Black</div><small>Calibre 8806 · Co-Axial Master Chronometer</small></div>
+ <nav id="tools" class="live">
+ <button id="night" data-icon="moon" aria-label="夜光" aria-pressed="false"></button>
+ <button id="reset" data-icon="reset" aria-label="复位镜头"></button>
+ <button id="full" data-icon="expand" aria-label="全屏"></button>
+ <button id="help" data-icon="help" aria-label="操作说明"></button>
+ </nav>
+</header>
+<main class="live ui">
+<section id="angles">
+ <button id="views" aria-label="切换视角" aria-expanded="false"><span class="counter"><b id="number">01</b><em></em><span id="total"></span></span><span id="shot">Signature</span><span data-icon="smallDown"></span></button>
+ <div class="arrows"><button id="prev" data-icon="left" aria-label="上一视角"></button><button id="next" data-icon="right" aria-label="下一视角"></button></div>
+</section>
+<nav id="rail">
+ <button id="plus" data-icon="plus" aria-label="放大"></button><button id="minus" data-icon="minus" aria-label="缩小"></button>
+ <hr><button id="spin" data-icon="rotate" aria-label="自动旋转" aria-pressed="false"></button>
+ <button id="ring" data-icon="bezel" aria-label="调节潜水表圈" aria-pressed="false"></button>
+ <button id="parts" data-icon="inspect" aria-label="零件索引" aria-expanded="false"></button>
+ <button id="clean" data-icon="hide" aria-label="简洁展示"></button>
+</nav>
+<div id="pop" hidden></div>
+<aside id="card" hidden>
+ <div class="cap"><span>COMPONENT <span id="ordinal"></span></span><button data-icon="close" id="dismiss" aria-label="关闭介绍"></button></div>
+ <h2 id="partName"></h2><strong id="zh"></strong><p id="desc"></p>
+ <button id="isolate">单独查看</button>
+</aside>
+<div id="context">
+ <div id="bezelbar" class="strip" hidden><button id="clickRing" data-icon="ccw" aria-label="表圈前进一格"></button><span id="angle">0°</span><span>逆时针拖动表圈</span><button id="align">归零</button><button id="endRing" data-icon="close" aria-label="完成"></button></div>
+ <div id="movementbar" class="strip" hidden><button id="tick" data-icon="pause" aria-label="暂停机械演示"></button><span>机械演示</span><button id="slow">1×</button><i></i><button id="flip">翻面</button><button id="unpack">拆解机芯</button></div>
+ <div id="scrub" class="strip" hidden>
+  <button id="play" data-icon="play" aria-label="播放拆解"></button>
+  <div class="range"><div class="ticks"></div><input id="progress" type="range" min="0" max="1000" step="1" value="0" aria-label="拆解进度"></div>
+  <output id="value">0%</output><button id="reverse" data-icon="reverse" aria-label="逆向回装"></button><button id="assemble" data-icon="assemble" aria-label="快速合装"></button>
+ </div>
+ <div class="strip" id="macrobar" hidden><button data-id="5">表盘</button><button data-id="6">表镜</button><button data-id="7">表冠</button><button data-id="16">排氦阀</button><button data-id="28">游丝</button><button data-id="18">擒纵</button></div>
+</div>
+<div id="time"><label><i></i> Local time</label><time>00:00:00</time></div>
+<nav id="modes">
+ <button data-mode="show"><span data-icon="watch"></span>Showcase</button>
+ <button data-mode="movement"><span data-icon="gear"></span>Movement</button>
+ <button data-mode="explode"><span data-icon="stack"></span>Exploded View</button>
+ <button data-mode="macro"><span data-icon="macro"></span>Macro<span class="long">&nbsp;Inspection</span></button>
+</nav>
+<button id="credit" aria-label="关于项目"><span>Independent study</span> <b>u16l</b></button>
+<div id="tip" hidden></div><div id="toast" role="status"></div>
+</main>
+<button id="restore" hidden data-icon="show" aria-label="恢复界面"></button>
+<dialog id="guide">
+ <div class="cap">U16L &nbsp; / &nbsp; PERSONAL COLLECTION <button id="close" data-icon="close" aria-label="关闭"></button></div>
+ <h2>My First <i>Watch.</i></h2>
+ <p>这是我的第一只机械腕表。转到背面，看摆陀随重力移动，或把机芯逐层拆开，观察时间如何传递。</p>
+ <dl>
+ <dt>旋转与缩放</dt><dd>拖动旋转，滚轮或双指缩放。双指同向移动或按住 Shift 拖动可平移。</dd>
+ <dt>观察零件</dt><dd>点击零件阅读说明，双击或双触聚焦。点零件索引可单独查看隐藏的机构。</dd>
+ <dt>操控表圈</dt><dd>打开表圈工具，逆时针拖动或点按步进。归零不影响本地走时。</dd>
+ <dt>拆解与回装</dt><dd>拖动滑块或点播放。机芯视图可单独拆解，点击 1× 切换四分之一速。</dd>
+ <dt>快捷操作</dt><dd>← → 切换视角，N 夜光，R 复位镜头，H 隐藏界面，Esc 返回。简洁展示时轻点空白处也可恢复。</dd>
+ </dl>
+ <footer>OMEGA Seamaster Diver 300M — Black Black<br>Ref. 210.92.44.20.01.003 &nbsp; · &nbsp; Calibre 8806<br><br>u16l 独立个人可视化作品，与 OMEGA 无官方关联。内部结构及运动含示意性推定，未作工程验证。</footer>
+</dialog>
+<script type="module" src="./app/main.js"></script>
+<script>window.addEventListener('error',function(e){if(document.body.classList.contains('waiting')&&(e.target.tagName==='SCRIPT'||e.message)){document.querySelector('#status').textContent='加载失败，请检查本地服务';document.querySelector('#retry').hidden=false}},true)</script>
+</body></html>

@@ -138,7 +138,8 @@ export function studio(canvas,model){
  renderer.toneMapping=T.AgXToneMapping
  renderer.toneMappingExposure=1.01
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap
- const scene=new T.Scene(),env=room(renderer)
+ const scene=new T.Scene()
+ let env=room(renderer)
  scene.environment=env.texture
  const key=new T.DirectionalLight(0xfffaf3,1.58)
  key.position.set(-43,64,83)
@@ -197,5 +198,9 @@ export function studio(canvas,model){
   glass.dispose();env.dispose();copy?.dispose();key.shadow.dispose()
   model.traverse(o=>o.geometry?.dispose());renderer.dispose()
  }
- return {renderer,scene,draw,glass,glasses,dispose}
+ function restore(){
+  copy?.dispose();copy=null;prev=-1
+  env.dispose();env=room(renderer);scene.environment=env.texture
+ }
+ return {renderer,scene,draw,glass,glasses,dispose,restore}
 }

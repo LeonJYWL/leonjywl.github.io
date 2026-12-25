@@ -1,39 +1,10 @@
 import * as T from '../vendor/three.module.js'
 import {GLTFLoader} from '../vendor/GLTFLoader.js'
 import {bindWatch,secondsToday} from './controls.mjs'
-import {studio} from './studio.js'
+import {studio} from './studio.js?v=31'
 import cameras from './cameras.js'
 const V=T.Vector3,Q=T.Quaternion
 export {T,V,Q,cameras}
-const files=new URL('../assets/',import.meta.url)
-const url=n=>new URL(n,files)
-async function fetchOK(path){
- const res=await fetch(path)
- if(!res.ok)throw Error(res.status+' '+path)
- return res
-}
-async function download(path,progress){
- // The full GLB is transported in two contiguous parts. Keep one buffer for GLTFLoader.
- const paths=path.href===url('watch.glb').href?[url('watch.glb.1.bin'),url('watch.glb.2.bin')]:[path]
- const responses=await Promise.all(paths.map(fetchOK))
- const lengths=responses.map(r=>r.body&&!r.headers.has('Content-Encoding')?Number(r.headers.get('Content-Length')):0)
- if(!lengths.every(n=>n>0)){
-  if(responses.length===1)return responses[0].arrayBuffer()
-  return new Blob(await Promise.all(responses.map(r=>r.arrayBuffer()))).arrayBuffer()
- }
- const len=lengths.reduce((sum,n)=>sum+n,0),out=new Uint8Array(len)
- let p=0
- for(const r of responses){
-  const stream=r.body.getReader()
-  while(true){
-   const {value,done}=await stream.read()
-   if(done)break
-   out.set(value,p);p+=value.length;progress(p/len)
-  }
- }
- if(p!==len)throw Error('Incomplete file')
- return out.buffer
-}
 function classify(group,n,chain){
  if(n.startsWith('Ruby'))return 'jewel'
  if(group==='02')return chain.includes('02.2')?'valve':'crown'
@@ -42,9 +13,24 @@ function classify(group,n,chain){
  if(group==='M05'&&chain.includes('Escape cock'))return 'bridge'
  return ({'01':'case','04':'back','05':'dial','06':'hands','07':'strap',M12:'rotor',M03:'barrel',M06:'balance',M05:'escape',M09:'balanceBridge',M04:'train',M01:'plate',M08:'bridge',M11:'bridge',M10:'winding',M07:'setting'})[group]||null
 }
-export async function openWatch(canvas,progress=()=>{},path=url('watch.glb')){
- const [data,map]=await Promise.all([download(path,progress),fetchOK(url('component-map.json')).then(r=>r.json())])
- const gltf=await new GLTFLoader().parseAsync(data,'')
+export async function openWatch(canvas,source,map,ui){
+ // Stock three.js extension hook. Each accessor has its own backing view.
+ // Concealed movement attributes are filled in place before their first draw.
+ // Texture zero (arabesque) is used exclusively behind the dial.
+ const waves=new T.Texture()
+ const loader=new GLTFLoader().register(parser=>({
+  name:'BB_views',
+  loadTexture(i){if(i===0)return Promise.resolve(waves)},
+  loadBufferView(i){
+   const size=parser.json.bufferViews[i].byteLength
+   return Promise.resolve(source.views[i]??=new ArrayBuffer(size))
+  }
+ }))
+ const gltf=await loader.parseAsync(source.json,'')
+ performance.mark('watch-parsed')
+ await new Promise(resolve=>requestAnimationFrame(resolve))
+ ui.stage('Preparing reflections','SCENE')
+ if(!canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'high-performance'}))throw Object.assign(Error('WebGL 2'),{code:'GL2'})
  const root=gltf.scene, get=n=>root.getObjectByName(n)
  get('BB_METRES').scale.setScalar(1)
  const mixer=new T.AnimationMixer(root)
@@ -93,10 +79,28 @@ export async function openWatch(canvas,progress=()=>{},path=url('watch.glb')){
  for(const o of drawables)originals.set(o,o.material)
  const frameBounds=drawables.filter(o=>!o.isInstancedMesh&&/^(Rotor sector|Twelve scallops|Front crystal|NAIAD|Mainplate   |Vulcanised rubber|Tang frame|Fluted ceramic|Winding stem|Dial blank|Variable inertia rim|Annular automatic|Screw tube)/.test(o.userData.watch.n))
  const extent=new T.Box3(),point=new V()
- for(const o of frameBounds){
-  const pts=o.geometry.attributes.position,sample=[]
-  for(let j=0;j<pts.count;j+=Math.max(1,Math.floor(pts.count/100)))sample.push(new V().fromBufferAttribute(pts,j))
-  o.userData.bounds=sample
+ function sampleBounds(){
+  for(const o of frameBounds){
+   const pts=o.geometry.attributes.position,sample=[]
+   for(let j=0;j<pts.count;j+=Math.max(1,Math.floor(pts.count/100)))sample.push(new V().fromBufferAttribute(pts,j))
+   o.userData.bounds=sample
+  }
+ }
+ async function complete(present){
+  if(present.size!==gltf.parser.json.bufferViews.length)throw Error('Missing view')
+  const texture=await gltf.parser.loadTexture(0)
+  if(!texture)throw Error('Movement texture')
+  const {colorSpace,anisotropy}=waves
+  waves.copy(texture)
+  waves.colorSpace=colorSpace;waves.anisotropy=anisotropy;waves.needsUpdate=true
+  for(const o of drawables)if(o.userData.watch.mech){
+   const g=o.geometry
+   g.boundingSphere=null
+   if(o.isInstancedMesh)o.boundingSphere=null
+   for(const attr of Object.values(g.attributes))attr.needsUpdate=true
+   if(g.index)g.index.needsUpdate=true
+  }
+  sampleBounds();lastMask=''
  }
  const tick=get('BB_ROTOR'),gravity=new V(),q=new Q(),inv=new T.Matrix4(),local=new T.Matrix4()
  const cam=new T.PerspectiveCamera(25,1,.35,1800),ortho=new T.OrthographicCamera(-1,1,1,-1,.1,1800)
@@ -158,7 +162,7 @@ export async function openWatch(canvas,progress=()=>{},path=url('watch.glb')){
   gravity.copy(worldUp).applyQuaternion(q)
   if(!freeze)rotorState=watch.rotor(dt,gravity,0,{gravity:85,drag:3.6})
   const front=offset.set(0,0,1).applyQuaternion(rotation).y
-  const hideInside=!cut&&progress===0&&front>.26
+  const hideInside=!ui.full||!cut&&progress===0&&front>.26
   const mask=[hideInside,cut,id,mode].join('-')
   if(mask!==lastMask){
    lastMask=mask;selectables.length=0
@@ -222,6 +226,6 @@ export async function openWatch(canvas,progress=()=>{},path=url('watch.glb')){
    balance:get('BB_BALANCE').rotation.y,spring:get('BB_HAIRSPRING').morphTargetInfluences.slice(),escape:get('BB_ESCAPE').rotation.y,
    assembly:prev,night:lastNight,mount:mechRoot.position.y}
  }
- return {renderer,isolate,pose,highlight,pick,turn,home,info,optics,root,rig,glass,glasses,selectables,get,
+ return {complete,restore:studioRig.restore,renderer,isolate,pose,highlight,pick,turn,home,info,optics,root,rig,glass,glasses,selectables,get,
   release(){mixer.stopAllAction();mixer.uncacheRoot(root);lightCopies.forEach(m=>m.dispose());batches.forEach(([b])=>b.dispose());studioRig.dispose()}}
 }

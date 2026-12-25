@@ -1,4 +1,4 @@
-import {openWatch,T,V,Q,cameras} from './model.js'
+import {openWatch,T,V,Q,cameras} from './model.js?v=31'
 import {icon,parts,shots} from './content.js'
 const $=id=>document.getElementById(id), all=s=>[...document.querySelectorAll(s)]
 const body=document.body,c=$('watch'),clamp=T.MathUtils.clamp,mix=T.MathUtils.lerp,rad=Math.PI/180
@@ -7,16 +7,13 @@ const pressed=(id,yes)=>$(id).setAttribute('aria-pressed',yes)
 const pad=n=>String(n).padStart(2,'0')
 const mobile=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>1
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
-const url=new URL('../assets/'+(mobile?'portable':'watch')+'.glb',import.meta.url)
 all('[data-icon]').forEach(b=>b.innerHTML=icon(b.dataset.icon))
 let toastTimer
 function toast(s){$('toast').textContent=s;$('toast').classList.add('active');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('active'),2100)}
-async function start(){
- const model=await openWatch(c,x=>{
-  $('percent').textContent=x<1?Math.floor(x*100)+'%':''
-  $('bar').style.width=(x*100)+'%'
-  $('status').textContent=x<1?'Loading the timepiece':'Preparing reflections'
- },url)
+export async function start(source,map,ui){
+ const model=await openWatch(c,source,map,ui)
+ ui.stage('Finalizing the scene','SCENE')
+ await new Promise(resolve=>requestAnimationFrame(resolve))
  const {renderer}=model
  const base=(id)=>{
   const s=cameras[id],q=new Q().fromArray(s.q),p=new V(...s.p)
@@ -95,6 +92,10 @@ async function start(){
  const motionIds=[8,9,28,18,22,27]
  const macroIds=[5,6,7,16]
  function go(id,mode=null){
+  if(!ui.full){
+   if(![1,2,5,6,21].includes(id)){closePop();return ui.defer(()=>go(id,mode))}
+   ui.cancel()
+  }
   const prevCut=S.cut,wasExploded=S.p>0,curP=S.p
   unselect(false);disableSpin();run(0);S.ring=false
   S.id=id;S.mode=mode||(id===11?'explode':macroIds.includes(id)?'macro':motionIds.includes(id)?'movement':'show')
@@ -141,6 +142,7 @@ async function start(){
  function move(v){go(shots[(shots.findIndex(a=>a[0]===S.id)+v+shots.length)%shots.length][0])}
  const stop=()=>{tween=null;disableSpin();drift.set(0,0,0)}
  function reset(){
+  if(!ui.full)ui.cancel()
   if(saved){unselect();return}
   disableSpin();unselect()
   const t=S.drawer?explodedView(S.p):S.p>0?explodedView(S.p):base(S.id)
@@ -148,9 +150,15 @@ async function start(){
   adjust(t,680)
  }
  function zoomBy(x){if(tween)tween=null;zoom=clamp(zoom*x,.045,4)}
+ const direction=new V(),previousQ=new Q()
  function rotate(x,y){
+  if(!ui.full)previousQ.copy(cur.q)
   turned=true
   cur.q.multiply(new Q().setFromAxisAngle(up,-x)).multiply(new Q().setFromAxisAngle(X,-y)).normalize()
+  if(!ui.full&&direction.set(0,0,1).applyQuaternion(cur.q).y<.28){
+   cur.q.copy(previousQ);drift.set(0,0,0)
+   ui.defer(null)
+  }
  }
  function translate(x,y){pan.add(tmp.set(-x,y,0).multiplyScalar(framing()/innerHeight).applyQuaternion(cur.q))}
  function hideTip(){picking=null;$('tip').hidden=true;if(!chosen)model.highlight('')}
@@ -178,6 +186,7 @@ async function start(){
   present()
  }
  function isolate(){
+  if(!ui.full){const part=chosen;return ui.defer(()=>{if(part===chosen)isolate()})}
   if(saved)return unselect()
   const isJewel=chosen==='jewel'
   const one=isJewel?(pickedObject||model.selectables.find(o=>o.userData.watch.cat==='jewel')||model.root.getObjectByProperty('name','none')):null
@@ -349,6 +358,7 @@ async function start(){
  })
  let slowFrames=0,quickFrames=0
  function frame(now){
+  if(ui.lost||document.hidden)return
   const raw=(now-lastFrame)*.001,dt=lastFrame?Math.min(.07,Math.max(0,raw)):0
   lastFrame=now
   if(S.run)film+=Math.max(0,raw<1?raw:0)*(S.slow?.25:1)
@@ -387,10 +397,9 @@ async function start(){
   params.rotation.copy(cur.q);params.center.copy(cur.center).add(pan)
   params.fit=!saved&&S.p>.02&&!pan.lengthSq()&&!tween&&(S.mode==='explode'||S.drawer)?zoom:0
   model.pose(params)
-  if(!lastDraw){body.classList.remove('waiting');performance.mark('watch-interactive');setTimeout(()=>$('intro').remove(),750)}
+  if(!lastDraw){body.classList.remove('waiting');performance.mark('watch-interactive')}
   lastDraw=now;raf=requestAnimationFrame(frame)
  }
- c.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(raf);toast('图形上下文已中断，正在恢复');setTimeout(()=>location.reload(),1700)})
  // Paint on the foreground event itself. Safari and backgrounded Chrome may defer the first RAF.
  let wakeTimer
  function resume(){
@@ -411,6 +420,9 @@ async function start(){
  if(location.hostname==='127.0.0.1'||location.hostname==='localhost')
   window.lab={model,go,select,S,params,info:model.info,inspect:()=>({height:framing(),center:params.center.toArray(),q:cur.q.toArray(),zoom,scale,film})}
  frame(performance.now())
+ return {
+  complete:model.complete,
+  stop(){cancelAnimationFrame(raf);clearTimeout(wakeTimer)},
+  restore(){model.restore();resize();resume()}
+ }
 }
-start().catch(e=>{console.error(e);$('status').textContent='无法加载模型或 WebGL 2';$('percent').textContent='';$('retry').hidden=false})
-

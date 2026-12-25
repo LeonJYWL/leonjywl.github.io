@@ -199,3 +199,13 @@ dialog::backdrop{background:#040509a8;backdrop-filter:blur(8px)}
 
 #intro{overflow:hidden}
 @media(max-width:340px){#modes button{padding:0 4px;font-size:9px}#time{top:calc(var(--top) + 62px)}}
+
+#amount,#percent,#detail{font-variant-numeric:tabular-nums}
+#amount{height:14px;color:#b8bac0;font-size:11px;letter-spacing:.08em}
+#track{margin:9px 0 6px}
+#bar{transition:width .18s ease-out}
+#detail{position:absolute;z-index:4;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);padding:5px 12px;border-radius:18px;background:#0d1015db;color:#c2c6cc;font-size:11px;white-space:nowrap;pointer-events:none}
+#detail.requested{color:white;box-shadow:0 0 0 1px #ffffff30}
+#deepRetry{pointer-events:auto;padding:6px 10px;margin-left:6px;border:1px solid #ffffff55}
+@media(max-width:900px){#detail{top:calc(max(12px,env(safe-area-inset-top)) + 84px)}}
+@media(max-height:540px){#detail{top:5px}}

@@ -1,0 +1,90 @@
+[
+ {
+  "name": "Riverbank • gravel & loam",
+  "file": "landSilt.bin",
+  "group": "GROUND",
+  "n": 17497,
+  "m": 100542,
+  "rough": 0.69,
+  "texture": "landSilt.jpg",
+  "normal": "landSiltN.jpg",
+  "roughmap": "landSiltR.jpg"
+ },
+ {
+  "name": "Basalt • schist terraces",
+  "file": "landStone.bin",
+  "group": "ROCKS",
+  "n": 29538,
+  "m": 141120,
+  "rough": 0.49,
+  "texture": "landStone.jpg",
+  "normal": "landStoneN.jpg",
+  "roughmap": "landStoneR.jpg"
+ },
+ {
+  "name": "Waterworn cobbles",
+  "file": "landPebble0.bin",
+  "group": "ROCKS",
+  "n": 150,
+  "m": 576,
+  "rough": 0.33,
+  "texture": "landStone.jpg",
+  "normal": "landStoneN.jpg",
+  "roughmap": "landStoneR.jpg",
+  "instances": "landPebble0I.bin"
+ },
+ {
+  "name": "Waterworn pebbles",
+  "file": "landPebble1.bin",
+  "group": "ROCKS",
+  "n": 96,
+  "m": 324,
+  "rough": 0.33,
+  "texture": "landStone.jpg",
+  "normal": "landStoneN.jpg",
+  "roughmap": "landStoneR.jpg",
+  "instances": "landPebble1I.bin"
+ },
+ {
+  "name": "Waterworn granules",
+  "file": "landPebble2.bin",
+  "group": "ROCKS",
+  "n": 54,
+  "m": 144,
+  "rough": 0.33,
+  "texture": "landStone.jpg",
+  "normal": "landStoneN.jpg",
+  "roughmap": "landStoneR.jpg",
+  "instances": "landPebble2I.bin"
+ },
+ {
+  "name": "Bryophytes • acrocarp cushions",
+  "file": "landCushion.bin",
+  "group": "MOSS",
+  "n": 100,
+  "m": 183,
+  "rough": 0.87,
+  "texture": "landMoss.jpg",
+  "normal": "landMossN.jpg",
+  "roughmap": "landMossR.jpg",
+  "instances": "landCushionI.bin"
+ },
+ {
+  "name": "Filigree fern • unfurled fronds",
+  "file": "landFrond.bin",
+  "group": "MOSS",
+  "n": 1218,
+  "m": 3024,
+  "rough": 0.71,
+  "instances": "landFrondI.bin"
+ },
+ {
+  "name": "Sedge • curled blades",
+  "file": "landSedge.bin",
+  "group": "MOSS",
+  "n": 336,
+  "m": 864,
+  "rough": 0.71,
+  "instances": "landSedgeI.bin"
+ }
+]

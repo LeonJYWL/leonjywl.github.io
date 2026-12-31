@@ -83,19 +83,22 @@ html{scroll-padding-top:75px}
 .period{margin-bottom:12px}
 .links{display:flex;gap:24px;flex-wrap:wrap}.links a{font-size:14px}
 .projects-library{background:radial-gradient(ellipse at 78% 10%,#1d344f,#101e32 68%);color:#f1f4f8}
-.projects-library .collection{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,64px)}
-.projects-library .entry{border:0}
+.projects-library .collection{--gap:clamp(24px,3vw,48px);display:flex;flex-wrap:wrap;justify-content:center;column-gap:var(--gap)}
+.projects-library .entry{border:0;min-width:0;flex:0 0 100%}
 .projects-library .entry-cover{aspect-ratio:1.8;background:#e3e9e9;border-radius:3px;overflow:hidden}
 .projects-library .entry-body{padding-top:20px}
 .projects-library .entry h2{font-family:var(--serif);font-size:clamp(38px,4vw,62px);margin:4px 0 10px}
 .projects-library .summary,.projects-library .metadata{color:#c5d2e1}
 .projects-library .links a:hover{color:#c3e2ff}
-@media(min-width:1000px){
- .projects-library .collection{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,3vw,48px)}
+@media(min-width:721px){
+ .projects-library .entry{flex-basis:calc((100% - var(--gap))/2)}
  .projects-library .entry,.projects-library .entry-body{display:flex;flex-direction:column}
  .projects-library .entry-body{flex:1}
  .projects-library .links{margin-top:auto}
  .projects-library .entry h2{font-size:clamp(30px,3vw,46px)}
+}
+@media(min-width:1000px){
+ .projects-library .entry{flex-basis:calc((100% - 2 * var(--gap))/3)}
 }
 footer a{min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:720px){
@@ -108,9 +111,9 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
  .projects-portal .portal-copy{padding:4px 24px 30px}
  .subtitle,.library-heading p{margin:8px 0 14px;font-size:16px}
  .portal-link{margin-top:9px}.letter{margin:0 0 42px;font-size:21px}
- .library>.mast{height:72px}.research-library .entry,.projects-library .collection{grid-template-columns:1fr;gap:24px}
+ .library>.mast{height:72px}.research-library .entry{grid-template-columns:1fr;gap:24px}
  .research-library .entry-cover{min-height:0}.research-library .entry-cover img{width:35%;margin:18px}
- .projects-library .collection{gap:0}.entry h2{font-size:28px}
+ .entry h2{font-size:28px}.projects-library .entry h2{font-size:clamp(28px,8vw,38px)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 

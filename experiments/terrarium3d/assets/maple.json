@@ -1,0 +1,84 @@
+[
+ {
+  "name": "Cushions",
+  "group": "MOSS",
+  "file": "mapleCushions.bin",
+  "n": 2592,
+  "m": 3888,
+  "rough": 0.78
+ },
+ {
+  "name": "Heartwood",
+  "group": "BRANCHES",
+  "file": "mapleHeartwood.bin",
+  "n": 9449,
+  "m": 52200,
+  "rough": 0.76,
+  "texture": "mapleBark.jpg",
+  "normal": "mapleBarkN.jpg"
+ },
+ {
+  "name": "Nebari",
+  "group": "ROOTS",
+  "file": "mapleNebari.bin",
+  "n": 4312,
+  "m": 21780,
+  "rough": 0.76,
+  "texture": "mapleBark.jpg",
+  "normal": "mapleBarkN.jpg"
+ },
+ {
+  "name": "Ramification",
+  "group": "BRANCHES",
+  "file": "mapleRamification.bin",
+  "n": 8842,
+  "m": 28896,
+  "rough": 0.76,
+  "texture": "mapleBark.jpg",
+  "normal": "mapleBarkN.jpg"
+ },
+ {
+  "name": "Palm0",
+  "group": "LEAVES",
+  "file": "maplePalm0.bin",
+  "n": 202,
+  "m": 1080,
+  "rough": 0.51,
+  "texture": "mapleLeaf0.png",
+  "normal": "mapleLeaf0N.jpg",
+  "instances": "maplePalm0I.bin"
+ },
+ {
+  "name": "Palm1",
+  "group": "LEAVES",
+  "file": "maplePalm1.bin",
+  "n": 55,
+  "m": 261,
+  "rough": 0.51,
+  "texture": "mapleLeaf1.png",
+  "normal": "mapleLeaf1N.jpg",
+  "instances": "maplePalm1I.bin"
+ },
+ {
+  "name": "Palm2",
+  "group": "LEAVES",
+  "file": "maplePalm2.bin",
+  "n": 55,
+  "m": 261,
+  "rough": 0.51,
+  "texture": "mapleLeaf2.png",
+  "normal": "mapleLeaf2N.jpg",
+  "instances": "maplePalm2I.bin"
+ },
+ {
+  "name": "Palm3",
+  "group": "LEAVES",
+  "file": "maplePalm3.bin",
+  "n": 55,
+  "m": 261,
+  "rough": 0.51,
+  "texture": "mapleLeaf3.png",
+  "normal": "mapleLeaf3N.jpg",
+  "instances": "maplePalm3I.bin"
+ }
+]

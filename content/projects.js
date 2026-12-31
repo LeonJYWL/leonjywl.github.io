@@ -31,5 +31,13 @@ window.leonEntries = [
     alt: "斜向展示的 OMEGA Seamaster Diver 300M Black Black，黑色陶瓷表盘与橡胶表带。",
     description: "An interactive 3D reconstruction of my first watch, the OMEGA Seamaster Diver 300M Black Black.",
     links: [{ label: "探索腕表", url: "/experiments/blackblack3d/" }]
+  },
+  {
+    title: "Terrarium3D",
+    category: "3D 建模 · 自然模拟",
+    cover: "../assets/terrarium3d.webp",
+    alt: "分叉闪电照亮玻璃生态缸中的深秋红枫、雨幕与双层瀑布。",
+    description: "An experiment with GPT-6.3 Astra Ultra, exploring real-time weather, water simulation, and interactive 3D rendering within a miniature ecosystem.",
+    links: [{ label: "探索生态缸", url: "/experiments/terrarium3d/" }]
   }
 ];
